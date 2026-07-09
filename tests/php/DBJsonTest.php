@@ -1,18 +1,16 @@
 <?php
-namespace ArchiPro\Silverstripe\DbJson\Tests;
 
+namespace ArchiPro\Silverstripe\DbJson\Tests;
 
 use SilverStripe\Dev\SapphireTest;
 use ArchiPro\Silverstripe\DbJson\Tests\DataObjects\DataObjectWithJsonField;
-use SilverStripe\ORM\DB;
 
 class DBJsonTest extends SapphireTest
 {
-
     protected function setUp(): void
     {
         parent::setUp();
-        foreach(DataObjectWithJsonField::get() as $obj) {
+        foreach (DataObjectWithJsonField::get() as $obj) {
             $obj->delete();
         }
     }

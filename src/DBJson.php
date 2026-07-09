@@ -1,4 +1,5 @@
 <?php
+
 namespace ArchiPro\Silverstripe\DbJson;
 
 use SilverStripe\ORM\DB;
@@ -9,7 +10,6 @@ use SilverStripe\ORM\FieldType\DBField;
  */
 class DBJson extends DBField
 {
-
     public function requireField(): void
     {
         $parts = [

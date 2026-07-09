@@ -3,7 +3,6 @@
 namespace ArchiPro\Silverstripe\DbJson;
 
 use SilverStripe\ORM\DataQuery;
-use SilverStripe\ORM\DB;
 use InvalidArgumentException;
 use SilverStripe\ORM\Filters\SearchFilter;
 
@@ -12,7 +11,6 @@ use SilverStripe\ORM\Filters\SearchFilter;
  */
 class JsonFilter extends SearchFilter
 {
-
     #[\Override]
     public function getSupportedModifiers()
     {
