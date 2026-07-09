@@ -22,7 +22,7 @@ class DBJsonTest extends SapphireTest
     ];
     public function testDBJson()
     {
-        $obj = new DataObjectWithJsonField();
+        $obj = DataObjectWithJsonField::create();
         $obj->JSON = ['key' => 'value'];
 
         $this->assertEquals(
@@ -43,7 +43,7 @@ class DBJsonTest extends SapphireTest
     public function testJsonFilter()
     {
 
-        $bob = new DataObjectWithJsonField();
+        $bob = DataObjectWithJsonField::create();
         $bob->JSON = [
             'name' => 'bob',
             'parents' => [
@@ -53,7 +53,7 @@ class DBJsonTest extends SapphireTest
         ];
         $bob->write();
 
-        $elyse = new DataObjectWithJsonField();
+        $elyse = DataObjectWithJsonField::create();
         $elyse->JSON = [
             'name' => 'elyse',
             'parents' => [
@@ -90,7 +90,7 @@ class DBJsonTest extends SapphireTest
         $this->assertCount(1, $list, "Only one object does not have the name 'elyse'");
         $this->assertNotEquals($elyse->ID, $list->first()->ID, "Object named 'elyse' should not be returned");
 
-        $test = new DataObjectWithJsonField();
+        $test = DataObjectWithJsonField::create();
         $test->JSON = [
             'list' => [1, 2, 3],
         ];

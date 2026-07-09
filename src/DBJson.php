@@ -10,7 +10,7 @@ use SilverStripe\ORM\FieldType\DBField;
 class DBJson extends DBField
 {
 
-    public function requireField()
+    public function requireField(): void
     {
         $parts = [
             'datatype'   => 'json',
@@ -18,6 +18,7 @@ class DBJson extends DBField
         ];
 
         $values = ['type' => 'json', 'parts' => $parts];
+        // @phpstan-ignore argument.type
         DB::require_field($this->tableName, $this->name, $values);
     }
 }

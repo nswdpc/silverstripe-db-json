@@ -1,14 +1,14 @@
 <?php
 namespace ArchiPro\Silverstripe\DbJson;
 
-use SilverStripe\ORM\DataExtension;
+use SilverStripe\Core\Extension;
 use SilverStripe\ORM\DataObjectSchema;
 
 
 /**
  * Automatically add accessor and mutator methods for all DBJSON fields to all DataObjects.
  */
-class JsonDataExtension extends DataExtension
+class JsonDataExtension extends Extension
 {
 
     /**
@@ -17,7 +17,6 @@ class JsonDataExtension extends DataExtension
      */
     public function allMethodNames(): array
     {
-        /** @var DataObject $owner */
         $jsonFields = $this->getAllJsonFields();
         $getters = array_map(fn ($field) => 'get' . $field, $jsonFields);
         $setters = array_map(fn ($field) => 'set' . $field, $jsonFields);
@@ -70,7 +69,7 @@ class JsonDataExtension extends DataExtension
      */
     private function getAllJsonFields(): array
     {
-        /** @var DataObject $owner */
+        /** @var \SilverStripe\ORM\DataObject $owner */
         $owner = $this->getOwner();
         $fields = DataObjectSchema::create()->databaseFields(get_class($owner));
         $jsonFields = array_filter($fields, fn ($field) => $field === DBJson::class);
