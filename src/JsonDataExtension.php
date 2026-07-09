@@ -7,6 +7,7 @@ use SilverStripe\ORM\DataObjectSchema;
 
 /**
  * Automatically add accessor and mutator methods for all DBJSON fields to all DataObjects.
+ * @extends \SilverStripe\Core\Extension<(\SilverStripe\ORM\DataObject & static)>
  */
 class JsonDataExtension extends Extension
 {
@@ -18,21 +19,17 @@ class JsonDataExtension extends Extension
     public function allMethodNames(): array
     {
         $jsonFields = $this->getAllJsonFields();
-        $getters = array_map(fn ($field) => 'get' . $field, $jsonFields);
-        $setters = array_map(fn ($field) => 'set' . $field, $jsonFields);
+        $getters = array_map(fn (string $field): string => 'get' . $field, $jsonFields);
+        $setters = array_map(fn (string $field): string => 'set' . $field, $jsonFields);
         return array_merge($getters, $setters);
     }
 
     /**
      * Dynamically call accessor or mutator methods for DBJSON fields.
-     * @param string $method
-     * @param array $args
      * @return mixed
      */
     public function __call(string $method, array $args = [])
     {
-        $jsonFields = $this->getAllJsonFields();
-
         if (str_starts_with($method, 'get')) {
             $field = substr($method, 3);
             return $this->accessor($field);
@@ -52,6 +49,7 @@ class JsonDataExtension extends Extension
         if (empty($value) || !is_string($value)) {
             return $value;
         }
+
         return json_decode($value, true);
     }
 
@@ -71,8 +69,8 @@ class JsonDataExtension extends Extension
     {
         /** @var \SilverStripe\ORM\DataObject $owner */
         $owner = $this->getOwner();
-        $fields = DataObjectSchema::create()->databaseFields(get_class($owner));
-        $jsonFields = array_filter($fields, fn ($field) => $field === DBJson::class);
+        $fields = DataObjectSchema::create()->databaseFields($owner::class);
+        $jsonFields = array_filter($fields, fn ($field): bool => $field === DBJson::class);
 
         return array_keys($jsonFields);
     }

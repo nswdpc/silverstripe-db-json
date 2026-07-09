@@ -20,7 +20,8 @@ class DBJsonTest extends SapphireTest
     protected static $extra_dataobjects = [
         DataObjectWithJsonField::class,
     ];
-    public function testDBJson()
+
+    public function testDBJson(): void
     {
         $obj = DataObjectWithJsonField::create();
         $obj->JSON = ['key' => 'value'];
@@ -40,7 +41,7 @@ class DBJsonTest extends SapphireTest
         );
     }
 
-    public function testJsonFilter()
+    public function testJsonFilter(): void
     {
 
         $bob = DataObjectWithJsonField::create();

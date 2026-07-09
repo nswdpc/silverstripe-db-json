@@ -13,6 +13,7 @@ use SilverStripe\ORM\Filters\SearchFilter;
 class JsonFilter extends SearchFilter
 {
 
+    #[\Override]
     public function getSupportedModifiers()
     {
         return ['not'];
@@ -22,19 +23,18 @@ class JsonFilter extends SearchFilter
      * Apply the match filter to the given variable value
      *
      * @param string $value The raw value
-     * @return string
      */
-    protected function getMatchPattern($value)
+    protected function getMatchPattern($value): string
     {
-        return "%$value%";
+        return "%{$value}%";
     }
 
     /**
      * Apply filter criteria to a SQL query.
      *
-     * @param DataQuery $query
      * @return DataQuery
      */
+    #[\Override]
     public function apply(DataQuery $query)
     {
         if ($this->aggregate) {
@@ -117,6 +117,7 @@ class JsonFilter extends SearchFilter
         return $query->where($wheres);
     }
 
+    #[\Override]
     public function isEmpty()
     {
         return empty($this->getValue());

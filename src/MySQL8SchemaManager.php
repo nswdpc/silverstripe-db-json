@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 namespace ArchiPro\Silverstripe\DbJson;
 
 use SilverStripe\ORM\Connect\MySQLSchemaManager;

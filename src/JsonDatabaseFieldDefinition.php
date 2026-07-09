@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace ArchiPro\Silverstripe\DbJson;
 
 /**
@@ -7,9 +9,8 @@ namespace ArchiPro\Silverstripe\DbJson;
  */
 trait JsonDatabaseFieldDefinition
 {
-    public function json($values)
+    public function json(array $values): string
     {
-        $definition = "json {$values['null']}";
-        return $definition;
+        return "json {$values['null']}";
     }
 }
